@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Selamat Ulang Tahun Sayang ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    overflow:hidden;
+    height:100vh;
+    background:linear-gradient(135deg,#ff1744,#ff5252,#ffffff);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* Background hati */
+.hearts{
+    position:fixed;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    z-index:0;
+}
+
+.heart{
+    position:absolute;
+    color:white;
+    font-size:25px;
+    animation:fall linear infinite;
+    opacity:0.8;
+}
+
+@keyframes fall{
+    0%{
+        transform:translateY(-100px) rotate(0deg);
+    }
+    100%{
+        transform:translateY(110vh) rotate(360deg);
+    }
+}
+
+/* Balon */
+.balloon{
+    position:absolute;
+    bottom:-150px;
+    font-size:50px;
+    animation:floatUp linear infinite;
+    z-index:0;
+}
+
+@keyframes floatUp{
+    from{
+        transform:translateY(0);
+    }
+    to{
+        transform:translateY(-120vh);
+    }
+}
+
+.container{
+    position:relative;
+    z-index:2;
+    width:90%;
+    max-width:700px;
+}
+
+.page{
+    display:none;
+    text-align:center;
+    background:rgba(255,255,255,0.95);
+    padding:40px;
+    border-radius:25px;
+    box-shadow:0 0 40px rgba(255,255,255,.6);
+    animation:zoom 0.8s ease;
+}
+
+.page.active{
+    display:block;
+}
+
+@keyframes zoom{
+    from{
+        opacity:0;
+        transform:scale(.7);
+    }
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+h1{
+    color:#e60026;
+    font-size:42px;
+    margin-bottom:20px;
+    animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+    0%,100%{
+        transform:scale(1);
+    }
+    50%{
+        transform:scale(1.05);
+    }
+}
+
+p{
+    color:#444;
+    font-size:20px;
+    line-height:1.8;
+    margin-bottom:25px;
+}
+
+button{
+    background:#e60026;
+    color:white;
+    border:none;
+    padding:15px 30px;
+    border-radius:40px;
+    font-size:18px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+    background:#c40020;
+}
+
+.sparkle{
+    position:absolute;
+    color:white;
+    animation:twinkle 2s infinite;
+}
+
+@keyframes twinkle{
+    0%,100%{
+        opacity:0.3;
+    }
+    50%{
+        opacity:1;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<div class="container">
+
+    <div class="page active" id="page1">
+        <h1>❤️ happy birthday sayang❤️</h1>
+        <p>
+            untuk pacarku yang selalu sayang aku<br>
+            wish u all the best for you cintaa, semoga panjang umur, dilancarkan rezekinya, selalu sama incess sampe kapanpun (emang kalau ga sama aku, kamu mau sama siapa coba??),
+            semangat selalu ya sayang, semoga tahun ini kamu jadi pribadi yang lebih baik, tetep jadi orang yang berkesan buat aku yaa..
+            makasi selalu ada buat incess apapun itu kondisinya, sayang makasi banyak ya, semoga kebaikan kamu dibales sama tuhan,
+            jangan lupa selalu bersyukur ya bb. intinya doa aku semoga kamu bisa jadi orang yng sukses yang bisa membanggakan.
+
+        </p>
+
+        <button onclick="nextPage('page1','page2')">
+            Buka Pesan 💌
+        </button>
+    </div>
+
+    <div class="page" id="page2">
+        <h1>🌹 untuk pacarku 🌹</h1>
+        <p>
+            terima kasih telah hadir dalam hidupku sayang<br>
+            terimakasih telah mengusahakan apapun buat incess, terimakasi sudah menjadi versi terbaikmu buat incess,
+            tolong tetap sama incess ya sayang dan tetap menjadi laki-laki baik yang selalu sabar ya
+            hiduplah dengan baik aku adalah salah satu orang yang selalu ingin melihat kamu baik baik aja bb
+            always here for you!!
+        </p>
+
+        <button onclick="nextPage('page2','page3')">
+            Lanjut ❤️
+        </button>
+    </div>
+
+    <div class="page" id="page3">
+        <h1>💖 ilysm sayang 💖</h1>
+        <p>
+            Semoga semua impianmu tercapai,
+            langkahmu selalu dimudahkan,
+            dan cinta kita terus tumbuh setiap hari.
+            <br><br>
+            Selamat ulang tahun, sayangku ❤️
+        </p>
+
+        <button onclick="location.reload()">
+            Ulang Dari Awal 🎂
+        </button>
+    </div>
+
+</div>
+
+<script>
+
+// pindah halaman
+function nextPage(current,next){
+    document.getElementById(current).classList.remove("active");
+    document.getElementById(next).classList.add("active");
+}
+
+// hati berjatuhan
+const hearts=document.getElementById("hearts");
+
+for(let i=0;i<40;i++){
+    let heart=document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="❤";
+
+    heart.style.left=Math.random()*100+"%";
+    heart.style.animationDuration=
+    (4+Math.random()*6)+"s";
+
+    heart.style.fontSize=
+    (15+Math.random()*25)+"px";
+
+    hearts.appendChild(heart);
+}
+
+// balon
+for(let i=0;i<10;i++){
+    let balloon=document.createElement("div");
+    balloon.classList.add("balloon");
+
+    balloon.innerHTML=Math.random()>0.5?"🎈":"❤️";
+
+    balloon.style.left=Math.random()*100+"%";
+    balloon.style.animationDuration=
+    (8+Math.random()*10)+"s";
+
+    document.body.appendChild(balloon);
+}
+
+// bintang berkilau
+for(let i=0;i<30;i++){
+    let star=document.createElement("div");
+    star.classList.add("sparkle");
+    star.innerHTML="✨";
+
+    star.style.left=Math.random()*100+"%";
+    star.style.top=Math.random()*100+"%";
+
+    star.style.animationDelay=
+    Math.random()*3+"s";
+
+    document.body.appendChild(star);
+}
+
+</script>
+
+</body>
+</html>
